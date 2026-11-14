@@ -15,11 +15,7 @@ const projects = [
     category: "HEALTHCARE APPLICATION",
     description:
       "A role-based hospital application designed to manage patients, doctors, departments and appointments.",
-    features: [
-      "Admin, Doctor & Patient",
-      "JWT Authentication",
-      "Appointment Management",
-    ],
+    features: ["Admin, Doctor & Patient", "JWT Authentication", "Appointment Management"],
     stack: ["Java", "Spring Boot", "React", "MySQL"],
     style: "hospital",
   },
@@ -29,11 +25,7 @@ const projects = [
     category: "BUSINESS APPLICATION",
     description:
       "A full-stack employee management system for managing workforce information and administrative operations.",
-    features: [
-      "Employee Management",
-      "Attendance & Leave",
-      "Payroll & Reports",
-    ],
+    features: ["Employee Management", "Attendance & Leave", "Payroll & Reports"],
     stack: ["Java", "Spring Boot", "React", "MySQL"],
     style: "employee",
   },
@@ -43,11 +35,7 @@ const projects = [
     category: "PRODUCTIVITY APPLICATION",
     description:
       "A resume creation application with customizable templates, resume preview and PDF download.",
-    features: [
-      "Resume Creation",
-      "Multiple Templates",
-      "PDF Download",
-    ],
+    features: ["Resume Creation", "Multiple Templates", "PDF Download"],
     stack: ["Java", "Spring Boot", "React", "MySQL"],
     style: "resume",
   },
@@ -57,11 +45,7 @@ const projects = [
     category: "E-COMMERCE APPLICATION",
     description:
       "An online ordering and delivery application with customer and admin workflows.",
-    features: [
-      "Product Browsing & Cart",
-      "Order Management",
-      "Admin Reports",
-    ],
+    features: ["Product Browsing & Cart", "Order Management", "Admin Reports"],
     stack: ["Java", "Spring Boot", "React", "MySQL"],
     style: "delivery",
   },
@@ -76,44 +60,19 @@ const projects = [
       "Scholarship Application Management",
       "Document Verification & PDF Reports",
     ],
-    stack: [
-      "Java 21",
-      "Spring Boot",
-      "React.js",
-      "MySQL",
-      "Spring Security",
-      "JWT",
-    ],
+    stack: ["Java 21", "Spring Boot", "React.js", "MySQL", "Spring Security", "JWT"],
     style: "scholar",
     repository: SCHOLARCONNECT_URL,
   },
 ];
 
 const skills = [
-  {
-    title: "Programming",
-    items: ["Java", "JavaScript", "SQL", "HTML5", "CSS3"],
-  },
-  {
-    title: "Frontend",
-    items: ["React.js", "HTML5", "CSS3"],
-  },
-  {
-    title: "Backend",
-    items: ["Spring Boot", "Spring Security", "REST APIs", "JWT"],
-  },
-  {
-    title: "Database",
-    items: ["MySQL"],
-  },
-  {
-    title: "Tools",
-    items: ["Git", "GitHub", "Postman", "VS Code", "IntelliJ IDEA"],
-  },
-  {
-    title: "Core Concepts",
-    items: ["OOP", "CRUD", "Authentication", "RBAC"],
-  },
+  { title: "Programming", items: ["Java", "JavaScript", "SQL", "HTML5", "CSS3"] },
+  { title: "Frontend", items: ["React.js", "HTML5", "CSS3"] },
+  { title: "Backend", items: ["Spring Boot", "Spring Security", "REST APIs", "JWT"] },
+  { title: "Database", items: ["MySQL"] },
+  { title: "Tools", items: ["Git", "GitHub", "Postman", "VS Code", "IntelliJ IDEA"] },
+  { title: "Core Concepts", items: ["OOP", "CRUD", "Authentication", "RBAC"] },
 ];
 
 const certifications = [
@@ -161,20 +120,8 @@ function TechnologyLogo({ type }) {
       <svg viewBox="0 0 100 100" role="img" aria-label="React logo">
         <g fill="none" stroke="currentColor" strokeWidth="4">
           <ellipse cx="50" cy="50" rx="43" ry="16" />
-          <ellipse
-            cx="50"
-            cy="50"
-            rx="43"
-            ry="16"
-            transform="rotate(60 50 50)"
-          />
-          <ellipse
-            cx="50"
-            cy="50"
-            rx="43"
-            ry="16"
-            transform="rotate(120 50 50)"
-          />
+          <ellipse cx="50" cy="50" rx="43" ry="16" transform="rotate(60 50 50)" />
+          <ellipse cx="50" cy="50" rx="43" ry="16" transform="rotate(120 50 50)" />
         </g>
         <circle cx="50" cy="50" r="7" fill="currentColor" />
       </svg>
@@ -263,37 +210,51 @@ function ProjectPreview({ project }) {
       </div>
 
       <div className="preview-window">
-        {project.style === "hospital" && (
+        {["hospital", "employee", "scholar"].includes(project.style) && (
           <>
             <div className="preview-menu">
-              Overview　 Doctors　 Patients　 Appointments
+              {project.style === "hospital"
+                ? "Overview　 Doctors　 Patients　 Appointments"
+                : project.style === "employee"
+                ? "Dashboard　 Employees　 Attendance　 Payroll"
+                : "Dashboard　 Scholarships　 Applications　 Reports"}
             </div>
-            <h4>Hospital dashboard</h4>
-            <div className="preview-stats">
-              <b>248 <small>Patients</small></b>
-              <b>24 <small>Doctors</small></b>
-              <b>36 <small>Visits</small></b>
-            </div>
-            <p>
-              Upcoming appointments　 • Patient consultation　 • Doctor appointment
-            </p>
-          </>
-        )}
 
-        {project.style === "employee" && (
-          <>
-            <div className="preview-menu">
-              Dashboard　 Employees　 Attendance　 Payroll
-            </div>
-            <h4>Workforce overview</h4>
+            <h4>
+              {project.style === "hospital"
+                ? "Hospital dashboard"
+                : project.style === "employee"
+                ? "Workforce overview"
+                : "Scholarship dashboard"}
+            </h4>
+
             <div className="preview-stats">
-              <b>156 <small>Employees</small></b>
-              <b>142 <small>Present</small></b>
-              <b>14 <small>On leave</small></b>
+              {(project.style === "hospital"
+                ? [["248", "Patients"], ["24", "Doctors"], ["36", "Visits"]]
+                : project.style === "employee"
+                ? [["156", "Employees"], ["142", "Present"], ["14", "On leave"]]
+                : [["24", "Scholarships"], ["156", "Applications"], ["32", "Pending"]]
+              ).map(([value, label]) => (
+                <b key={label}>
+                  {value}
+                  <small>{label}</small>
+                </b>
+              ))}
             </div>
-            <div className="chart-bars">
-              <i /><i /><i /><i /><i /><i /><i />
-            </div>
+
+            <p>
+              {project.style === "hospital"
+                ? "Upcoming appointments　 • Patient consultation　 • Doctor appointment"
+                : project.style === "employee"
+                ? "Employee records　 • Attendance　 • Payroll reports"
+                : "Student applications　 • Document verification　 • Status tracking"}
+            </p>
+
+            {project.style === "employee" && (
+              <div className="chart-bars">
+                <i /><i /><i /><i /><i /><i /><i />
+              </div>
+            )}
           </>
         )}
 
@@ -326,23 +287,6 @@ function ProjectPreview({ project }) {
             </div>
           </div>
         )}
-
-        {project.style === "scholar" && (
-          <>
-            <div className="preview-menu">
-              Dashboard　 Scholarships　 Applications　 Reports
-            </div>
-            <h4>Scholarship dashboard</h4>
-            <div className="preview-stats">
-              <b>24 <small>Scholarships</small></b>
-              <b>156 <small>Applications</small></b>
-              <b>32 <small>Pending</small></b>
-            </div>
-            <p>
-              Student applications　 • Document verification　 • Status tracking
-            </p>
-          </>
-        )}
       </div>
 
       <span className="project-category">{project.category}</span>
@@ -356,10 +300,7 @@ function ProjectCard({ project }) {
       <ProjectPreview project={project} />
 
       <div className="project-body">
-        <span className="project-number">
-          {project.number} / PROJECT
-        </span>
-
+        <span className="project-number">{project.number} / PROJECT</span>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
 
@@ -457,30 +398,20 @@ function ContactSocialLinks() {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-
   const resumeUrl = `${process.env.PUBLIC_URL}/Resume.pdf`;
-
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <div className="portfolio">
       <header className="navbar">
-        <a
-          className="brand"
-          href="#home"
-          onClick={closeMenu}
-        >
+        <a className="brand" href="#home" onClick={closeMenu}>
           MV<span>.</span>
         </a>
 
         <button
           className={`menu-toggle ${menuOpen ? "active" : ""}`}
           type="button"
-          aria-label={
-            menuOpen ? "Close navigation menu" : "Open navigation menu"
-          }
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
           aria-controls="main-navigation"
           onClick={() => setMenuOpen((open) => !open)}
@@ -500,11 +431,7 @@ function App() {
           <a href="#skills" onClick={closeMenu}>Skills</a>
           <a href="#projects" onClick={closeMenu}>Projects</a>
           <a href="#education" onClick={closeMenu}>Education</a>
-          <a
-            className="nav-contact"
-            href="#contact"
-            onClick={closeMenu}
-          >
+          <a className="nav-contact" href="#contact" onClick={closeMenu}>
             Contact ↗
           </a>
         </nav>
@@ -584,7 +511,7 @@ function App() {
         </section>
 
         <section className="quick-stats">
-          <div><strong>05</strong><span>PROJECTS</span></div>
+          <div><strong>{String(projects.length).padStart(2, "0")}</strong><span>PROJECTS</span></div>
           <div><strong>Java</strong><span>BACKEND</span></div>
           <div><strong>React</strong><span>FRONTEND</span></div>
           <div><strong>MySQL</strong><span>DATABASE</span></div>
@@ -603,14 +530,12 @@ function App() {
               applications, from React interfaces to Spring Boot REST APIs
               and MySQL database integration.
             </p>
-
             <p>
               Through my projects, I have worked with authentication, CRUD
               operations, role-based access control and responsive UI design.
               I am continuously improving my skills and looking for an
               opportunity to contribute to a development team.
             </p>
-
             <a className="text-link" href="#contact">Let's connect ↗</a>
           </div>
         </section>
@@ -643,8 +568,7 @@ function App() {
             <p className="eyebrow">SELECTED WORK</p>
             <h2>Projects I've <span>built.</span></h2>
             <p className="section-subtitle">
-              Practical applications that demonstrate my full-stack
-              development skills.
+              Practical applications that demonstrate my full-stack development skills.
             </p>
           </div>
 
@@ -690,7 +614,9 @@ function App() {
                 Java, SQL, Spring Boot and React.js.
               </p>
             </div>
-            <span className="certificate-count">04 CERTIFICATES</span>
+            <span className="certificate-count">
+              {String(certifications.length).padStart(2, "0")} CERTIFICATES
+            </span>
           </div>
 
           <div className="certificates-grid">
@@ -717,13 +643,12 @@ function App() {
 
           <div className="contact-details">
             <a href={`mailto:${EMAIL}`}>✉ {EMAIL}</a>
-            <a href={`tel:${PHONE}`}>☎ +91 9850492485</a>
+            <a href={`tel:${PHONE}`}>
+              ☎ +91 {PHONE.slice(3, 5)} {PHONE.slice(5, 9)} {PHONE.slice(9)}
+            </a>
           </div>
 
-          <div className="contact-divider">
-            <span>LET'S CONNECT</span>
-          </div>
-
+          <div className="contact-divider"><span>LET'S CONNECT</span></div>
           <ContactSocialLinks />
         </section>
       </main>
