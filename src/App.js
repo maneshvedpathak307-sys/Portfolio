@@ -1,7 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import "./App.css";
 
 const GITHUB_URL = "https://github.com/maneshvedpathak307-sys";
+const SCHOLARCONNECT_URL =
+  "https://github.com/maneshvedpathak307-sys/ScholarConnect";
 const LINKEDIN_URL = "https://www.linkedin.com/in/maneshvedpathak";
 const EMAIL = "maneshvedpathak307@gmail.com";
 const PHONE = "+919850492485";
@@ -11,8 +13,13 @@ const projects = [
     number: "01",
     title: "Hospital Management System",
     category: "HEALTHCARE APPLICATION",
-    description: "A role-based hospital application designed to manage patients, doctors, departments and appointments.",
-    features: ["Admin, Doctor & Patient", "JWT Authentication", "Appointment Management"],
+    description:
+      "A role-based hospital application designed to manage patients, doctors, departments and appointments.",
+    features: [
+      "Admin, Doctor & Patient",
+      "JWT Authentication",
+      "Appointment Management",
+    ],
     stack: ["Java", "Spring Boot", "React", "MySQL"],
     style: "hospital",
   },
@@ -20,8 +27,13 @@ const projects = [
     number: "02",
     title: "Employee Management System",
     category: "BUSINESS APPLICATION",
-    description: "A full-stack employee management system for managing workforce information and administrative operations.",
-    features: ["Employee Management", "Attendance & Leave", "Payroll & Reports"],
+    description:
+      "A full-stack employee management system for managing workforce information and administrative operations.",
+    features: [
+      "Employee Management",
+      "Attendance & Leave",
+      "Payroll & Reports",
+    ],
     stack: ["Java", "Spring Boot", "React", "MySQL"],
     style: "employee",
   },
@@ -29,8 +41,13 @@ const projects = [
     number: "03",
     title: "Resume Builder",
     category: "PRODUCTIVITY APPLICATION",
-    description: "A resume creation application with customizable templates, resume preview and PDF download.",
-    features: ["Resume Creation", "Multiple Templates", "PDF Download"],
+    description:
+      "A resume creation application with customizable templates, resume preview and PDF download.",
+    features: [
+      "Resume Creation",
+      "Multiple Templates",
+      "PDF Download",
+    ],
     stack: ["Java", "Spring Boot", "React", "MySQL"],
     style: "resume",
   },
@@ -38,20 +55,65 @@ const projects = [
     number: "04",
     title: "Chicken Delivery System",
     category: "E-COMMERCE APPLICATION",
-    description: "An online ordering and delivery application with customer and admin workflows.",
-    features: ["Product Browsing & Cart", "Order Management", "Admin Reports"],
+    description:
+      "An online ordering and delivery application with customer and admin workflows.",
+    features: [
+      "Product Browsing & Cart",
+      "Order Management",
+      "Admin Reports",
+    ],
     stack: ["Java", "Spring Boot", "React", "MySQL"],
     style: "delivery",
+  },
+  {
+    number: "05",
+    title: "ScholarConnect",
+    category: "EDUCATION APPLICATION",
+    description:
+      "A full-stack PG Scholarship Management Portal that helps students discover scholarships, check eligibility, submit applications and track application status.",
+    features: [
+      "Admin & Student Portals",
+      "Scholarship Application Management",
+      "Document Verification & PDF Reports",
+    ],
+    stack: [
+      "Java 21",
+      "Spring Boot",
+      "React.js",
+      "MySQL",
+      "Spring Security",
+      "JWT",
+    ],
+    style: "scholar",
+    repository: SCHOLARCONNECT_URL,
   },
 ];
 
 const skills = [
-  { title: "Programming", items: ["Java", "JavaScript", "SQL", "HTML5", "CSS3"] },
-  { title: "Frontend", items: ["React.js", "HTML5", "CSS3"] },
-  { title: "Backend", items: ["Spring Boot", "Spring Security", "REST APIs", "JWT"] },
-  { title: "Database", items: ["MySQL"] },
-  { title: "Tools", items: ["Git", "GitHub", "Postman", "VS Code", "IntelliJ IDEA"] },
-  { title: "Core Concepts", items: ["OOP", "CRUD", "Authentication", "RBAC"] },
+  {
+    title: "Programming",
+    items: ["Java", "JavaScript", "SQL", "HTML5", "CSS3"],
+  },
+  {
+    title: "Frontend",
+    items: ["React.js", "HTML5", "CSS3"],
+  },
+  {
+    title: "Backend",
+    items: ["Spring Boot", "Spring Security", "REST APIs", "JWT"],
+  },
+  {
+    title: "Database",
+    items: ["MySQL"],
+  },
+  {
+    title: "Tools",
+    items: ["Git", "GitHub", "Postman", "VS Code", "IntelliJ IDEA"],
+  },
+  {
+    title: "Core Concepts",
+    items: ["OOP", "CRUD", "Authentication", "RBAC"],
+  },
 ];
 
 const certifications = [
@@ -99,8 +161,20 @@ function TechnologyLogo({ type }) {
       <svg viewBox="0 0 100 100" role="img" aria-label="React logo">
         <g fill="none" stroke="currentColor" strokeWidth="4">
           <ellipse cx="50" cy="50" rx="43" ry="16" />
-          <ellipse cx="50" cy="50" rx="43" ry="16" transform="rotate(60 50 50)" />
-          <ellipse cx="50" cy="50" rx="43" ry="16" transform="rotate(120 50 50)" />
+          <ellipse
+            cx="50"
+            cy="50"
+            rx="43"
+            ry="16"
+            transform="rotate(60 50 50)"
+          />
+          <ellipse
+            cx="50"
+            cy="50"
+            rx="43"
+            ry="16"
+            transform="rotate(120 50 50)"
+          />
         </g>
         <circle cx="50" cy="50" r="7" fill="currentColor" />
       </svg>
@@ -114,7 +188,13 @@ function TechnologyLogo({ type }) {
           fill="currentColor"
           d="M84 13C55 15 28 20 17 42c-9 18 1 37 19 40 19 3 37-13 42-35 2-10 5-23 6-34ZM28 72c10-18 24-30 43-42C51 39 37 52 25 69c-3 4-5 8-7 13 4-3 7-6 10-10Z"
         />
-        <path d="M22 82c9-20 25-34 49-49" fill="none" stroke="#0d1b2e" strokeWidth="4" strokeLinecap="round" />
+        <path
+          d="M22 82c9-20 25-34 49-49"
+          fill="none"
+          stroke="#0d1b2e"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
       </svg>
     );
   }
@@ -123,17 +203,45 @@ function TechnologyLogo({ type }) {
     return (
       <svg viewBox="0 0 100 100" role="img" aria-label="SQL database logo">
         <ellipse cx="50" cy="22" rx="31" ry="12" fill="currentColor" />
-        <path d="M19 22v49c0 7 14 13 31 13s31-6 31-13V22" fill="none" stroke="currentColor" strokeWidth="7" />
-        <path d="M19 45c0 7 14 13 31 13s31-6 31-13M19 68c0 7 14 13 31 13s31-6 31-13" fill="none" stroke="currentColor" strokeWidth="5" />
+        <path
+          d="M19 22v49c0 7 14 13 31 13s31-6 31-13V22"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="7"
+        />
+        <path
+          d="M19 45c0 7 14 13 31 13s31-6 31-13M19 68c0 7 14 13 31 13s31-6 31-13"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="5"
+        />
       </svg>
     );
   }
 
   return (
     <svg viewBox="0 0 100 100" role="img" aria-label="Java coffee cup logo">
-      <path d="M24 39h45v23c0 13-10 22-23 22S24 75 24 62V39Z" fill="none" stroke="currentColor" strokeWidth="6" strokeLinejoin="round" />
-      <path d="M69 45h8c14 0 13 20-2 20h-7M19 88h59" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-      <path d="M35 29c-8-9 7-11 0-21M50 29c-8-9 7-11 0-21M65 29c-8-9 7-11 0-21" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <path
+        d="M24 39h45v23c0 13-10 22-23 22S24 75 24 62V39Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M69 45h8c14 0 13 20-2 20h-7M19 88h59"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M35 29c-8-9 7-11 0-21M50 29c-8-9 7-11 0-21M65 29c-8-9 7-11 0-21"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -144,6 +252,7 @@ function ProjectPreview({ project }) {
     employee: "WorkSphere",
     resume: "ResumeCraft",
     delivery: "FreshBasket",
+    scholar: "ScholarConnect",
   };
 
   return (
@@ -156,20 +265,26 @@ function ProjectPreview({ project }) {
       <div className="preview-window">
         {project.style === "hospital" && (
           <>
-            <div className="preview-menu">Overview　 Doctors　 Patients　 Appointments</div>
+            <div className="preview-menu">
+              Overview　 Doctors　 Patients　 Appointments
+            </div>
             <h4>Hospital dashboard</h4>
             <div className="preview-stats">
               <b>248 <small>Patients</small></b>
               <b>24 <small>Doctors</small></b>
               <b>36 <small>Visits</small></b>
             </div>
-            <p>Upcoming appointments　 • Patient consultation　 • Doctor appointment</p>
+            <p>
+              Upcoming appointments　 • Patient consultation　 • Doctor appointment
+            </p>
           </>
         )}
 
         {project.style === "employee" && (
           <>
-            <div className="preview-menu">Dashboard　 Employees　 Attendance　 Payroll</div>
+            <div className="preview-menu">
+              Dashboard　 Employees　 Attendance　 Payroll
+            </div>
             <h4>Workforce overview</h4>
             <div className="preview-stats">
               <b>156 <small>Employees</small></b>
@@ -211,6 +326,23 @@ function ProjectPreview({ project }) {
             </div>
           </div>
         )}
+
+        {project.style === "scholar" && (
+          <>
+            <div className="preview-menu">
+              Dashboard　 Scholarships　 Applications　 Reports
+            </div>
+            <h4>Scholarship dashboard</h4>
+            <div className="preview-stats">
+              <b>24 <small>Scholarships</small></b>
+              <b>156 <small>Applications</small></b>
+              <b>32 <small>Pending</small></b>
+            </div>
+            <p>
+              Student applications　 • Document verification　 • Status tracking
+            </p>
+          </>
+        )}
       </div>
 
       <span className="project-category">{project.category}</span>
@@ -224,7 +356,10 @@ function ProjectCard({ project }) {
       <ProjectPreview project={project} />
 
       <div className="project-body">
-        <span className="project-number">{project.number} / PROJECT</span>
+        <span className="project-number">
+          {project.number} / PROJECT
+        </span>
+
         <h3>{project.title}</h3>
         <p>{project.description}</p>
 
@@ -242,11 +377,13 @@ function ProjectCard({ project }) {
 
         <a
           className="text-link"
-          href={GITHUB_URL}
+          href={project.repository || GITHUB_URL}
           target="_blank"
           rel="noopener noreferrer"
         >
-          Visit GitHub Profile ↗
+          {project.repository
+            ? "View Project Repository ↗"
+            : "Visit GitHub Profile ↗"}
         </a>
       </div>
     </article>
@@ -319,20 +456,57 @@ function ContactSocialLinks() {
 }
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   const resumeUrl = `${process.env.PUBLIC_URL}/Resume.pdf`;
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
 
   return (
     <div className="portfolio">
       <header className="navbar">
-        <a className="brand" href="#home">MV<span>.</span></a>
+        <a
+          className="brand"
+          href="#home"
+          onClick={closeMenu}
+        >
+          MV<span>.</span>
+        </a>
 
-        <nav className="nav-links" aria-label="Main navigation">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-          <a href="#education">Education</a>
-          <a className="nav-contact" href="#contact">Contact ↗</a>
+        <button
+          className={`menu-toggle ${menuOpen ? "active" : ""}`}
+          type="button"
+          aria-label={
+            menuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
+          aria-expanded={menuOpen}
+          aria-controls="main-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+        <nav
+          id="main-navigation"
+          className={`nav-links ${menuOpen ? "mobile-open" : ""}`}
+          aria-label="Main navigation"
+        >
+          <a href="#home" onClick={closeMenu}>Home</a>
+          <a href="#about" onClick={closeMenu}>About</a>
+          <a href="#skills" onClick={closeMenu}>Skills</a>
+          <a href="#projects" onClick={closeMenu}>Projects</a>
+          <a href="#education" onClick={closeMenu}>Education</a>
+          <a
+            className="nav-contact"
+            href="#contact"
+            onClick={closeMenu}
+          >
+            Contact ↗
+          </a>
         </nav>
       </header>
 
@@ -368,8 +542,12 @@ function App() {
             </div>
 
             <div className="social-links">
-              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+              </a>
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                LinkedIn ↗
+              </a>
               <a href={`mailto:${EMAIL}`}>Email ↗</a>
             </div>
           </div>
@@ -406,7 +584,7 @@ function App() {
         </section>
 
         <section className="quick-stats">
-          <div><strong>04</strong><span>PROJECTS</span></div>
+          <div><strong>05</strong><span>PROJECTS</span></div>
           <div><strong>Java</strong><span>BACKEND</span></div>
           <div><strong>React</strong><span>FRONTEND</span></div>
           <div><strong>MySQL</strong><span>DATABASE</span></div>
