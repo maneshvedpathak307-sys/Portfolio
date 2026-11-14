@@ -72,7 +72,7 @@ const skills = [
   { title: "Backend", items: ["Spring Boot", "Spring Security", "REST APIs", "JWT"] },
   { title: "Database", items: ["MySQL"] },
   { title: "Tools", items: ["Git", "GitHub", "Postman", "VS Code", "IntelliJ IDEA"] },
-  { title: "Core Concepts", items: ["OOP", "CRUD", "Authentication", "RBAC"] },
+  { title: "Core Concepts", items: ["OOP", "CRUD", "Authentication", "Role-Based Access Control"] },
 ];
 
 const certifications = [
@@ -457,14 +457,14 @@ function App() {
 
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">
-                Explore My Work ↗
+                Explore My Work 
               </a>
               <a
                 className="button button-secondary"
                 href={resumeUrl}
                 download="Resume.pdf"
               >
-                Download Resume ↓
+                Download Resume 
               </a>
             </div>
 
@@ -598,7 +598,7 @@ function App() {
               <span className="timeline-marker" />
               <div>
                 <p className="timeline-date">2025</p>
-                <h3>Bachelor of Computer Applications (BCA)</h3>
+                <h3>Bachelor of Business Administration (Computer Application)</h3>
                 <p>P.D.E.A. Waghire College of Arts, Commerce &amp; Science</p>
                 <p className="muted">Savitribai Phule Pune University</p>
               </div>
@@ -654,9 +654,9 @@ function App() {
       </main>
 
       <footer className="footer">
-        <a className="brand" href="#home">MV<span>.</span></a>
+      
         <p>Designed &amp; built by Manesh Vedpathak.</p>
-        <a href="#home">Back to top ↑</a>
+      
       </footer>
     </div>
   );

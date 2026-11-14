@@ -1,30 +1,31 @@
 # 👋 Hi, I'm Manesh Vedpathak
 
-### 💻 Java Full Stack Developer | React.js | Spring Boot | MySQL
+## 💻 Java Full Stack Developer | React.js | Spring Boot | MySQL
 
 I am a BBA (Computer Application) graduate and aspiring Java Full Stack Developer passionate about building secure, responsive, and user-friendly web applications using Java, Spring Boot, React.js, and MySQL.
 
 ## 🌐 My Portfolio
 
-🚀 **Explore my portfolio website:**  
-[**View My Portfolio**](https://maneshvedpathak307-sys.github.io/Portfolio/)
+🚀 Explore my portfolio website:
+
+[View My Portfolio](https://maneshvedpathak307-sys.github.io/Portfolio/)
 
 ## 📬 Connect With Me
 
-- **LinkedIn:** [linkedin.com/in/maneshvedpathak](https://www.linkedin.com/in/maneshvedpathak)
-- **GitHub:** [github.com/maneshvedpathak307-sys](https://github.com/maneshvedpathak307-sys)
-- **Email:** [maneshvedpathak307@gmail.com](mailto:maneshvedpathak307@gmail.com)
-- **Location:** Pune, Maharashtra, India
+- LinkedIn: [linkedin.com/in/maneshvedpathak](https://www.linkedin.com/in/maneshvedpathak)
+- GitHub: [github.com/maneshvedpathak307-sys](https://github.com/maneshvedpathak307-sys)
+- Email: [maneshvedpathak307@gmail.com](mailto:maneshvedpathak307@gmail.com)
+- Location: Pune, Maharashtra, India
 
 ## 🛠️ Technical Skills
 
-- **Programming Languages:** Java, JavaScript, SQL
-- **Frontend:** React.js, HTML5, CSS3
-- **Backend:** Spring Boot, Spring Security, REST APIs
-- **Database:** MySQL
-- **Authentication:** JWT, Role-Based Access Control
-- **Tools:** Git, GitHub, Postman, VS Code, IntelliJ IDEA
-- **Core Concepts:** Object-Oriented Programming (OOP), CRUD Operations
+- Programming Languages: Java, JavaScript, SQL
+- Frontend: React.js, HTML5, CSS3
+- Backend: Spring Boot, Spring Security, REST APIs
+- Database: MySQL
+- Authentication: JWT, Role-Based Access Control
+- Tools: Git, GitHub, Postman, VS Code, IntelliJ IDEA
+- Core Concepts: Object-Oriented Programming (OOP), CRUD Operations
 
 ## 🚀 Featured Projects
 
@@ -59,15 +60,29 @@ I am a BBA (Computer Application) graduate and aspiring Java Full Stack Develope
 - Implemented secure user and admin workflows using JWT authentication.
 - Built product browsing, cart, checkout, order management, reviews, returns, and admin reporting features.
 
+### 5. ScholarConnect – PG Scholarship Management Portal
+
+**Tech Stack:** Java, Spring Boot, React.js, MySQL
+
+- Developed a full-stack PG Scholarship Management Portal.
+- Built scholarship application management functionality.
+- Implemented application review, education details, and notification modules.
+- Integrated Spring Boot REST APIs with React.js and MySQL.
+
+**GitHub Repository:** [ScholarConnect](https://github.com/maneshvedpathak307-sys/ScholarConnect)
+
 ## 🎓 Education
 
-**Bachelor of Business Administration (Computer Application)**  
-P.D.E.A. Waghire College of Arts, Commerce & Science  
+**Bachelor of Business Administration (Computer Application)**
+
+P.D.E.A. Waghire College of Arts, Commerce & Science
+
 Savitribai Phule Pune University | 2025
 
 ## 📜 Certification
 
-**Getting Started with Full Stack Java Development**  
+**Getting Started with Full Stack Java Development**
+
 September 2026
 
 ## 🎯 Career Objective
