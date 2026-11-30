@@ -2,32 +2,70 @@ import React, { useState } from "react";
 import "./App.css";
 
 const GITHUB_URL = "https://github.com/maneshvedpathak307-sys";
-const SCHOLARCONNECT_URL =
-  "https://github.com/maneshvedpathak307-sys/ScholarConnect";
 const LINKEDIN_URL = "https://www.linkedin.com/in/maneshvedpathak";
-const EMAIL = "maneshvedpathak307@gmail.com";
+
+const EMAIL = "maneshvedpathak2004@gmail.com";
 const PHONE = "+919850492485";
+
+/* =========================================
+   CERTIFICATE URL FIX
+
+   Supports:
+   Local:    localhost:3000/Portfolio
+   GitHub:   username.github.io/Portfolio
+========================================= */
+
+const getCertificateUrl = (fileName) => {
+  const configuredBase = (process.env.PUBLIC_URL || "").replace(/\/+$/, "");
+
+  const currentBase =
+    window.location.pathname.startsWith("/Portfolio")
+      ? "/Portfolio"
+      : "";
+
+  const basePath = configuredBase || currentBase;
+
+  return `${basePath}/certificates/${encodeURIComponent(fileName)}`;
+};
+
+/* =========================================
+   PROJECTS
+========================================= */
 
 const projects = [
   {
     number: "01",
-    title: "Hospital Management System",
+    title: "HealthCare",
     category: "HEALTHCARE APPLICATION",
     description:
-      "A role-based hospital application designed to manage patients, doctors, departments and appointments.",
-    features: ["Admin, Doctor & Patient", "JWT Authentication", "Appointment Management"],
+      "A role-based hospital management application designed to manage patients, doctors, departments and appointments.",
+    features: [
+      "Admin, Doctor & Patient",
+      "JWT Authentication",
+      "Appointment Management",
+    ],
     stack: ["Java", "Spring Boot", "React", "MySQL"],
     style: "hospital",
+    liveDemo: "https://mv-hospital.vercel.app",
+    repository:
+      "https://github.com/maneshvedpathak307-sys/HealthCare",
   },
   {
     number: "02",
-    title: "Employee Management System",
+    title: "EmployeeHub",
     category: "BUSINESS APPLICATION",
     description:
-      "A full-stack employee management system for managing workforce information and administrative operations.",
-    features: ["Employee Management", "Attendance & Leave", "Payroll & Reports"],
+      "A full-stack employee management platform for managing workforce information and administrative operations.",
+    features: [
+      "Employee Management",
+      "Attendance & Leave",
+      "Payroll & Reports",
+    ],
     stack: ["Java", "Spring Boot", "React", "MySQL"],
     style: "employee",
+    liveDemo: "https://mv-employee.vercel.app",
+    repository:
+      "https://github.com/maneshvedpathak307-sys/EmployeeHub",
   },
   {
     number: "03",
@@ -35,19 +73,33 @@ const projects = [
     category: "PRODUCTIVITY APPLICATION",
     description:
       "A resume creation application with customizable templates, resume preview and PDF download.",
-    features: ["Resume Creation", "Multiple Templates", "PDF Download"],
+    features: [
+      "Resume Creation",
+      "Multiple Templates",
+      "PDF Download",
+    ],
     stack: ["Java", "Spring Boot", "React", "MySQL"],
     style: "resume",
+    liveDemo: "https://mv-resumebuilder.vercel.app",
+    repository:
+      "https://github.com/maneshvedpathak307-sys/Resume-Builder",
   },
   {
     number: "04",
-    title: "Chicken Delivery System",
+    title: "FreshNest",
     category: "E-COMMERCE APPLICATION",
     description:
-      "An online ordering and delivery application with customer and admin workflows.",
-    features: ["Product Browsing & Cart", "Order Management", "Admin Reports"],
+      "An online chicken ordering and delivery application with customer and admin workflows.",
+    features: [
+      "Product Browsing & Cart",
+      "Order Management",
+      "Admin Reports",
+    ],
     stack: ["Java", "Spring Boot", "React", "MySQL"],
     style: "delivery",
+    liveDemo: "https://mv-chicken.vercel.app",
+    repository:
+      "https://github.com/maneshvedpathak307-sys/FreshNest",
   },
   {
     number: "05",
@@ -60,39 +112,81 @@ const projects = [
       "Scholarship Application Management",
       "Document Verification & PDF Reports",
     ],
-    stack: ["Java 21", "Spring Boot", "React.js", "MySQL", "Spring Security", "JWT"],
+    stack: [
+      "Java 21",
+      "Spring Boot",
+      "React.js",
+      "MySQL",
+      "Spring Security",
+      "JWT",
+    ],
     style: "scholar",
-    repository: SCHOLARCONNECT_URL,
+    liveDemo: "https://mv-scholarconnect.vercel.app",
+    repository:
+      "https://github.com/maneshvedpathak307-sys/ScholarConnect",
   },
 ];
 
+/* =========================================
+   SKILLS
+========================================= */
+
 const skills = [
-  { title: "Programming", items: ["Java", "JavaScript", "SQL", "HTML5", "CSS3"] },
-  { title: "Frontend", items: ["React.js", "HTML5", "CSS3"] },
-  { title: "Backend", items: ["Spring Boot", "Spring Security", "REST APIs", "JWT"] },
-  { title: "Database", items: ["MySQL"] },
-  { title: "Tools", items: ["Git", "GitHub", "Postman", "VS Code", "IntelliJ IDEA"] },
-  { title: "Core Concepts", items: ["OOP", "CRUD", "Authentication", "Role-Based Access Control"] },
+  {
+    title: "Programming",
+    items: ["Java", "JavaScript", "SQL", "HTML5", "CSS3"],
+  },
+  {
+    title: "Frontend",
+    items: ["React.js", "HTML5", "CSS3"],
+  },
+  {
+    title: "Backend",
+    items: ["Spring Boot", "Spring Security", "REST APIs", "JWT"],
+  },
+  {
+    title: "Database",
+    items: ["MySQL"],
+  },
+  {
+    title: "Tools",
+    items: ["Git", "GitHub", "Postman", "VS Code", "IntelliJ IDEA"],
+  },
+  {
+    title: "Core Concepts",
+    items: [
+      "OOP",
+      "CRUD",
+      "Authentication",
+      "Role-Based Access Control",
+    ],
+  },
 ];
+
+/* =========================================
+   CERTIFICATIONS
+========================================= */
 
 const certifications = [
   {
     number: "01",
     title: "Getting Started with Full Stack Java Development",
     issuer: "Full Stack Java Development",
-    date: "September 2026",
+    date: "29 September 2026",
     credential: "Certificate Code: 10807109",
     category: "JAVA DEVELOPMENT",
     logo: "java",
+    fileName: "Java_Certificate.pdf",
   },
   {
     number: "02",
     title: "SQL (Advanced)",
     issuer: "HackerRank",
     date: "26 October 2026",
-    credential: "Advanced SQL Certification",
+    credential: "Certificate ID: IDFCC408A4CC9E",
     category: "DATABASE",
     logo: "sql",
+    fileName: "SQL_Certificate.pdf",
   },
   {
     number: "03",
@@ -102,6 +196,7 @@ const certifications = [
     credential: "Course Completion Certificate",
     category: "BACKEND DEVELOPMENT",
     logo: "spring",
+    fileName: "Spring_Certificate.pdf",
   },
   {
     number: "04",
@@ -111,8 +206,15 @@ const certifications = [
     credential: "Course Completion Certificate",
     category: "FRONTEND DEVELOPMENT",
     logo: "react",
+    fileName: "React_Certificate.pdf",
+    verificationUrl:
+      "https://www.mygreatlearning.com/certificate/UXMWPCPR",
   },
 ];
+
+/* =========================================
+   TECHNOLOGY LOGOS
+========================================= */
 
 function TechnologyLogo({ type }) {
   if (type === "react") {
@@ -120,8 +222,20 @@ function TechnologyLogo({ type }) {
       <svg viewBox="0 0 100 100" role="img" aria-label="React logo">
         <g fill="none" stroke="currentColor" strokeWidth="4">
           <ellipse cx="50" cy="50" rx="43" ry="16" />
-          <ellipse cx="50" cy="50" rx="43" ry="16" transform="rotate(60 50 50)" />
-          <ellipse cx="50" cy="50" rx="43" ry="16" transform="rotate(120 50 50)" />
+          <ellipse
+            cx="50"
+            cy="50"
+            rx="43"
+            ry="16"
+            transform="rotate(60 50 50)"
+          />
+          <ellipse
+            cx="50"
+            cy="50"
+            rx="43"
+            ry="16"
+            transform="rotate(120 50 50)"
+          />
         </g>
         <circle cx="50" cy="50" r="7" fill="currentColor" />
       </svg>
@@ -193,12 +307,16 @@ function TechnologyLogo({ type }) {
   );
 }
 
+/* =========================================
+   PROJECT PREVIEW
+========================================= */
+
 function ProjectPreview({ project }) {
   const names = {
-    hospital: "CarePoint",
-    employee: "WorkSphere",
-    resume: "ResumeCraft",
-    delivery: "FreshBasket",
+    hospital: "HealthCare",
+    employee: "EmployeeHub",
+    resume: "Resume Builder",
+    delivery: "FreshNest",
     scholar: "ScholarConnect",
   };
 
@@ -278,9 +396,14 @@ function ProjectPreview({ project }) {
           <div className="delivery-mini">
             <div>
               <small>FRESH • QUALITY • FAST</small>
-              <h3>Good food,<br />delivered fresh.</h3>
+              <h3>
+                Good food,
+                <br />
+                delivered fresh.
+              </h3>
               <p>Explore products and place your order.</p>
             </div>
+
             <div className="food-icons">
               <b>🍗<small>Fresh Chicken</small></b>
               <b>🛒<small>Your Basket</small></b>
@@ -294,13 +417,20 @@ function ProjectPreview({ project }) {
   );
 }
 
+/* =========================================
+   PROJECT CARD
+========================================= */
+
 function ProjectCard({ project }) {
   return (
     <article className="project-card">
       <ProjectPreview project={project} />
 
       <div className="project-body">
-        <span className="project-number">{project.number} / PROJECT</span>
+        <span className="project-number">
+          {project.number} / PROJECT
+        </span>
+
         <h3>{project.title}</h3>
         <p>{project.description}</p>
 
@@ -316,51 +446,108 @@ function ProjectCard({ project }) {
           ))}
         </div>
 
-        <a
-          className="text-link"
-          href={project.repository || GITHUB_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {project.repository
-            ? "View Project Repository ↗"
-            : "Visit GitHub Profile ↗"}
-        </a>
+        <div className="project-actions">
+          <a
+            className="project-action project-live-link"
+            href={project.liveDemo}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Live Demo ↗
+          </a>
+
+          <a
+            className="project-action project-github-link"
+            href={project.repository}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Source Code ↗
+          </a>
+        </div>
       </div>
     </article>
   );
 }
 
+/* =========================================
+   CERTIFICATION CARD
+   ONLY VIEW CERTIFICATE BUTTON
+========================================= */
+
 function CertificationCard({ certificate }) {
+  const certificateUrl = getCertificateUrl(certificate.fileName);
+
   return (
     <article className="certificate-card">
       <div className="certificate-top">
         <span className="certificate-number">
           CERTIFICATE / {certificate.number}
         </span>
-        <span className="certificate-index">{certificate.number}</span>
+
+        <span className="certificate-index">
+          {certificate.number}
+        </span>
       </div>
 
       <div className={`certificate-logo ${certificate.logo}`}>
         <TechnologyLogo type={certificate.logo} />
       </div>
 
-      <span className="certificate-category">{certificate.category}</span>
+      <span className="certificate-category">
+        {certificate.category}
+      </span>
+
       <h3>{certificate.title}</h3>
-      <p className="certificate-issuer">{certificate.issuer}</p>
+
+      <p className="certificate-issuer">
+        {certificate.issuer}
+      </p>
 
       <div className="certificate-footer">
         <div>
           <small>COMPLETED</small>
           <strong>{certificate.date}</strong>
         </div>
-        <span className="certificate-verified">✓ CERTIFIED</span>
+
+        <span className="certificate-verified">
+          ✓ CERTIFICATE
+        </span>
       </div>
 
-      <p className="certificate-credential">{certificate.credential}</p>
+      <p className="certificate-credential">
+        {certificate.credential}
+      </p>
+
+      <div className="certificate-actions">
+        <a
+          className="certificate-action certificate-view-link"
+          href={certificateUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View ${certificate.title} certificate`}
+        >
+          View Certificate ↗
+        </a>
+      </div>
+
+      {certificate.verificationUrl && (
+        <a
+          className="certificate-verification-link"
+          href={certificate.verificationUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Verify certificate ↗
+        </a>
+      )}
     </article>
   );
 }
+
+/* =========================================
+   CONTACT SOCIAL LINKS
+========================================= */
 
 function ContactSocialLinks() {
   return (
@@ -370,12 +557,26 @@ function ContactSocialLinks() {
         href={GITHUB_URL}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Visit my GitHub profile"
       >
-        <span className="social-symbol">⌘</span>
+        <span className="social-symbol github-symbol">
+          <svg
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.62 1.23 3.26.94.1-.73.39-1.23.71-1.52-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.29-2.62 5.23-5.11 5.51.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"
+            />
+          </svg>
+        </span>
+
         <span>
           <strong>GitHub</strong>
           <small>View my repositories</small>
         </span>
+
         <b>↗</b>
       </a>
 
@@ -386,23 +587,32 @@ function ContactSocialLinks() {
         rel="noopener noreferrer"
       >
         <span className="social-symbol">in</span>
+
         <span>
           <strong>LinkedIn</strong>
           <small>Connect with me</small>
         </span>
+
         <b>↗</b>
       </a>
     </div>
   );
 }
 
+/* =========================================
+   MAIN APP
+========================================= */
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const resumeUrl = `${process.env.PUBLIC_URL}/Resume.pdf`;
+
+  const resumeUrl = `${process.env.PUBLIC_URL || ""}/Resume.pdf`;
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <div className="portfolio">
+      {/* NAVBAR */}
+
       <header className="navbar">
         <a className="brand" href="#home" onClick={closeMenu}>
           MV<span>.</span>
@@ -411,7 +621,9 @@ function App() {
         <button
           className={`menu-toggle ${menuOpen ? "active" : ""}`}
           type="button"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={
+            menuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
           aria-expanded={menuOpen}
           aria-controls="main-navigation"
           onClick={() => setMenuOpen((open) => !open)}
@@ -438,6 +650,8 @@ function App() {
       </header>
 
       <main>
+        {/* HERO */}
+
         <section className="hero section" id="home">
           <div className="hero-copy">
             <div className="availability">
@@ -446,7 +660,13 @@ function App() {
             </div>
 
             <p className="eyebrow">HELLO, WORLD! I'M</p>
-            <h1>Manesh<br /><span>Vedpathak.</span></h1>
+
+            <h1>
+              Manesh
+              <br />
+              <span>Vedpathak.</span>
+            </h1>
+
             <h2>Java Full Stack Developer</h2>
 
             <p className="hero-description">
@@ -457,14 +677,15 @@ function App() {
 
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">
-                Explore My Work 
+                Explore My Work
               </a>
+
               <a
                 className="button button-secondary"
                 href={resumeUrl}
                 download="Resume.pdf"
               >
-                Download Resume 
+                Download Resume
               </a>
             </div>
 
@@ -472,9 +693,11 @@ function App() {
               <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
                 GitHub ↗
               </a>
+
               <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
                 LinkedIn ↗
               </a>
+
               <a href={`mailto:${EMAIL}`}>Email ↗</a>
             </div>
           </div>
@@ -491,13 +714,32 @@ function App() {
 
               <div className="code-art">
                 <p><em>const</em> developer = {"{"}</p>
-                <p className="indent">name: <b>"Manesh Vedpathak"</b>,</p>
-                <p className="indent">role: <b>"Java Developer"</b>,</p>
-                <p className="indent">frontend: <strong>"React"</strong>,</p>
-                <p className="indent">backend: <strong>"Spring Boot"</strong>,</p>
-                <p className="indent">database: <b>"MySQL"</b></p>
+
+                <p className="indent">
+                  name: <b>"Manesh Vedpathak"</b>,
+                </p>
+
+                <p className="indent">
+                  role: <b>"Java Developer"</b>,
+                </p>
+
+                <p className="indent">
+                  frontend: <strong>"React"</strong>,
+                </p>
+
+                <p className="indent">
+                  backend: <strong>"Spring Boot"</strong>,
+                </p>
+
+                <p className="indent">
+                  database: <b>"MySQL"</b>
+                </p>
+
                 <p>{"};"}</p>
-                <p className="comment">{"// Building something useful..."}</p>
+
+                <p className="comment">
+                  {"// Building something useful..."}
+                </p>
               </div>
 
               <div className="tech-cloud">
@@ -510,17 +752,39 @@ function App() {
           </div>
         </section>
 
+        {/* QUICK STATS */}
+
         <section className="quick-stats">
-          <div><strong>{String(projects.length).padStart(2, "0")}</strong><span>PROJECTS</span></div>
-          <div><strong>Java</strong><span>BACKEND</span></div>
-          <div><strong>React</strong><span>FRONTEND</span></div>
-          <div><strong>MySQL</strong><span>DATABASE</span></div>
+          <div>
+            <strong>{String(projects.length).padStart(2, "0")}</strong>
+            <span>LIVE PROJECTS</span>
+          </div>
+
+          <div>
+            <strong>Java</strong>
+            <span>BACKEND</span>
+          </div>
+
+          <div>
+            <strong>React</strong>
+            <span>FRONTEND</span>
+          </div>
+
+          <div>
+            <strong>MySQL</strong>
+            <span>DATABASE</span>
+          </div>
         </section>
+
+        {/* ABOUT */}
 
         <section className="section content-section" id="about">
           <div className="section-heading">
             <p className="eyebrow">A LITTLE ABOUT ME</p>
-            <h2>Turning ideas into <span>web applications.</span></h2>
+
+            <h2>
+              Turning ideas into <span>web applications.</span>
+            </h2>
           </div>
 
           <div className="about-content">
@@ -530,20 +794,30 @@ function App() {
               applications, from React interfaces to Spring Boot REST APIs
               and MySQL database integration.
             </p>
+
             <p>
               Through my projects, I have worked with authentication, CRUD
               operations, role-based access control and responsive UI design.
               I am continuously improving my skills and looking for an
               opportunity to contribute to a development team.
             </p>
-            <a className="text-link" href="#contact">Let's connect ↗</a>
+
+            <a className="text-link" href="#contact">
+              Let's connect ↗
+            </a>
           </div>
         </section>
+
+        {/* SKILLS */}
 
         <section className="section content-section" id="skills">
           <div className="section-heading">
             <p className="eyebrow">MY TOOLKIT</p>
-            <h2>Technical <span>skills.</span></h2>
+
+            <h2>
+              Technical <span>skills.</span>
+            </h2>
+
             <p className="section-subtitle">
               Technologies and concepts I use to build web applications.
             </p>
@@ -553,6 +827,7 @@ function App() {
             {skills.map((skill) => (
               <article className="skill-card" key={skill.title}>
                 <h3>{skill.title}</h3>
+
                 <div className="skill-tags">
                   {skill.items.map((item) => (
                     <span key={item}>{item}</span>
@@ -563,12 +838,19 @@ function App() {
           </div>
         </section>
 
+        {/* PROJECTS */}
+
         <section className="section content-section" id="projects">
           <div className="section-heading">
             <p className="eyebrow">SELECTED WORK</p>
-            <h2>Projects I've <span>built.</span></h2>
+
+            <h2>
+              Projects I've <span>built.</span>
+            </h2>
+
             <p className="section-subtitle">
-              Practical applications that demonstrate my full-stack development skills.
+              Explore my five deployed applications. Open a live demo to
+              experience each project or view its source code on GitHub.
             </p>
           </div>
 
@@ -577,30 +859,42 @@ function App() {
               <ProjectCard key={project.number} project={project} />
             ))}
           </div>
-
-          <p className="project-note">
-            Visit my GitHub profile to explore my repositories. Add individual
-            repository links and live demos when available.
-          </p>
         </section>
+
+        {/* EDUCATION AND CERTIFICATIONS */}
 
         <section className="section content-section" id="education">
           <div className="section-heading">
             <p className="eyebrow">MY BACKGROUND</p>
-            <h2>Education &amp; <span>certifications.</span></h2>
+
+            <h2>
+              Education &amp; <span>certifications.</span>
+            </h2>
+
             <p className="section-subtitle">
-              My academic qualifications and professional learning achievements.
+              My academic qualifications and professional learning
+              achievements.
             </p>
           </div>
 
           <div className="timeline">
             <article className="timeline-item">
               <span className="timeline-marker" />
+
               <div>
                 <p className="timeline-date">2025</p>
-                <h3>Bachelor of Business Administration (Computer Application)</h3>
-                <p>P.D.E.A. Waghire College of Arts, Commerce &amp; Science</p>
-                <p className="muted">Savitribai Phule Pune University</p>
+
+                <h3>
+                  Bachelor of Business Administration (Computer Application)
+                </h3>
+
+                <p>
+                  P.D.E.A. Waghire College of Arts, Commerce &amp; Science
+                </p>
+
+                <p className="muted">
+                  Savitribai Phule Pune University
+                </p>
               </div>
             </article>
           </div>
@@ -608,12 +902,17 @@ function App() {
           <div className="certificates-heading">
             <div>
               <p className="eyebrow">PROFESSIONAL DEVELOPMENT</p>
-              <h3>My <span>certificates.</span></h3>
+
+              <h3>
+                My <span>certificates.</span>
+              </h3>
+
               <p>
                 Certifications demonstrating my continuous learning across
                 Java, SQL, Spring Boot and React.js.
               </p>
             </div>
+
             <span className="certificate-count">
               {String(certifications.length).padStart(2, "0")} CERTIFICATES
             </span>
@@ -629,9 +928,15 @@ function App() {
           </div>
         </section>
 
+        {/* CONTACT */}
+
         <section className="contact-section section" id="contact">
           <p className="eyebrow">HAVE AN OPPORTUNITY?</p>
-          <h2>Let's build something <span>great together.</span></h2>
+
+          <h2>
+            Let's build something <span>great together.</span>
+          </h2>
+
           <p>
             I am interested in entry-level Java Full Stack Developer
             opportunities. Feel free to connect with me.
@@ -642,21 +947,29 @@ function App() {
           </a>
 
           <div className="contact-details">
-            <a href={`mailto:${EMAIL}`}>✉ {EMAIL}</a>
+            <a href={`mailto:${EMAIL}`}>
+              ✉ {EMAIL}
+            </a>
+
             <a href={`tel:${PHONE}`}>
               ☎ +91 {PHONE.slice(3, 5)} {PHONE.slice(5, 9)} {PHONE.slice(9)}
             </a>
           </div>
 
-          <div className="contact-divider"><span>LET'S CONNECT</span></div>
+          <div className="contact-divider">
+            <span>LET'S CONNECT</span>
+          </div>
+
           <ContactSocialLinks />
         </section>
       </main>
 
+      {/* FOOTER */}
+
       <footer className="footer">
-      
-        <p>Designed &amp; built by Manesh Vedpathak.</p>
-      
+        <p>
+          Designed &amp; built by <strong>Manesh Vedpathak</strong>.
+        </p>
       </footer>
     </div>
   );
