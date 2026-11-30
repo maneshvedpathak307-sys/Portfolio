@@ -14,7 +14,7 @@ I am a BBA (Computer Application) graduate and aspiring Java Full Stack Develope
 
 - LinkedIn: [linkedin.com/in/maneshvedpathak](https://www.linkedin.com/in/maneshvedpathak)
 - GitHub: [github.com/maneshvedpathak307-sys](https://github.com/maneshvedpathak307-sys)
-- Email: [maneshvedpathak307@gmail.com](mailto:maneshvedpathak307@gmail.com)
+- Email: [maneshvedpathak307@gmail.com](mailto:maneshvedpathak2004@gmail.com)
 - Location: Pune, Maharashtra, India
 
 ## 🛠️ Technical Skills
@@ -29,7 +29,7 @@ I am a BBA (Computer Application) graduate and aspiring Java Full Stack Develope
 
 ## 🚀 Featured Projects
 
-### 1. Hospital Management System
+### 1. HealthCare
 
 **Tech Stack:** Java, Spring Boot, React.js, MySQL, Spring Security, JWT
 
@@ -37,7 +37,7 @@ I am a BBA (Computer Application) graduate and aspiring Java Full Stack Develope
 - Implemented JWT authentication and Spring Security.
 - Built REST APIs and database-backed patient, doctor, department, and appointment modules.
 
-### 2. Employee Management System
+### 2. EmployeeHub
 
 **Tech Stack:** Java, Spring Boot, React.js, MySQL, Spring Security, JWT
 
@@ -52,7 +52,7 @@ I am a BBA (Computer Application) graduate and aspiring Java Full Stack Develope
 - Built resume creation and management functionality.
 - Implemented multiple resume templates, preview functionality, and PDF download.
 
-### 4. Chicken Delivery System
+### 4. FreshNest
 
 **Tech Stack:** Java, Spring Boot, React.js, MySQL, Spring Security, JWT
 
@@ -60,7 +60,7 @@ I am a BBA (Computer Application) graduate and aspiring Java Full Stack Develope
 - Implemented secure user and admin workflows using JWT authentication.
 - Built product browsing, cart, checkout, order management, reviews, returns, and admin reporting features.
 
-### 5. ScholarConnect – PG Scholarship Management Portal
+### 5. ScholarConnect 
 
 **Tech Stack:** Java, Spring Boot, React.js, MySQL
 
@@ -69,7 +69,6 @@ I am a BBA (Computer Application) graduate and aspiring Java Full Stack Develope
 - Implemented application review, education details, and notification modules.
 - Integrated Spring Boot REST APIs with React.js and MySQL.
 
-**GitHub Repository:** [ScholarConnect](https://github.com/maneshvedpathak307-sys/ScholarConnect)
 
 ## 🎓 Education
 
@@ -79,11 +78,6 @@ P.D.E.A. Waghire College of Arts, Commerce & Science
 
 Savitribai Phule Pune University | 2025
 
-## 📜 Certification
-
-**Getting Started with Full Stack Java Development**
-
-September 2026
 
 ## 🎯 Career Objective
 
