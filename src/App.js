@@ -8,11 +8,7 @@ const EMAIL = "maneshvedpathak2004@gmail.com";
 const PHONE = "+919850492485";
 
 /* =========================================
-   CERTIFICATE URL FIX
-
-   Supports:
-   Local:    localhost:3000/Portfolio
-   GitHub:   username.github.io/Portfolio
+   CERTIFICATE URL
 ========================================= */
 
 const getCertificateUrl = (fileName) => {
@@ -29,7 +25,7 @@ const getCertificateUrl = (fileName) => {
 };
 
 /* =========================================
-   PROJECTS
+   PROJECTS - TOTAL 08
 ========================================= */
 
 const projects = [
@@ -87,7 +83,7 @@ const projects = [
   {
     number: "04",
     title: "FreshNest",
-    category: "E-COMMERCE APPLICATION",
+    category: "CHICKEN DELIVERY APPLICATION",
     description:
       "An online chicken ordering and delivery application with customer and admin workflows.",
     features: [
@@ -125,6 +121,92 @@ const projects = [
     repository:
       "https://github.com/maneshvedpathak307-sys/ScholarConnect",
   },
+
+  /* =========================================
+     NEW PROJECT 06 - AUTHSPACE
+  ========================================= */
+
+  {
+    number: "06",
+    title: "AuthSpace",
+    category: "AUTHENTICATION APPLICATION",
+    description:
+      "A secure email authentication system that provides user registration, email OTP verification, login and password recovery functionality.",
+    features: [
+      "Email OTP Verification",
+      "Secure JWT Authentication",
+      "Forgot & Reset Password",
+    ],
+    stack: [
+      "Java",
+      "Spring Boot",
+      "React.js",
+      "MySQL",
+      "Spring Security",
+      "JWT",
+    ],
+    style: "auth",
+    liveDemo: "https://mv-email.vercel.app",
+    repository:
+      "https://github.com/maneshvedpathak307-sys/AuthSpace-Email_Authentication_System",
+  },
+
+  /* =========================================
+     NEW PROJECT 07 - VELORA
+  ========================================= */
+
+  {
+    number: "07",
+    title: "Velora",
+    category: "CAR RENTAL APPLICATION",
+    description:
+      "A full-stack car rental management platform where customers can explore vehicles, check availability and manage rental bookings.",
+    features: [
+      "Car Browsing & Details",
+      "Online Rental Booking",
+      "Admin & Booking Management",
+    ],
+    stack: [
+      "Java 21",
+      "Spring Boot",
+      "React.js",
+      "PostgreSQL",
+      "Spring Security",
+      "JWT",
+    ],
+    style: "car",
+    liveDemo: "https://mv-carrental.vercel.app/",
+    repository:
+      "https://github.com/maneshvedpathak307-sys/Velora",
+  },
+
+  /* =========================================
+     NEW PROJECT 08 - GROCIFY
+  ========================================= */
+
+  {
+    number: "08",
+    title: "Grocify",
+    category: "GROCERY E-COMMERCE APPLICATION",
+    description:
+      "A modern online grocery shopping application that allows customers to explore grocery products, manage their cart and place orders conveniently.",
+    features: [
+      "Grocery Product Browsing",
+      "Shopping Cart & Orders",
+      "Admin Product Management",
+    ],
+    stack: [
+      "Java",
+      "Spring Boot",
+      "React.js",
+      "MySQL",
+      "REST APIs",
+    ],
+    style: "grocery",
+    liveDemo: "https://mv-grocify.vercel.app/products",
+    repository:
+      "https://github.com/maneshvedpathak307-sys/Grocify",
+  },
 ];
 
 /* =========================================
@@ -146,7 +228,7 @@ const skills = [
   },
   {
     title: "Database",
-    items: ["MySQL"],
+    items: ["MySQL", "PostgreSQL"],
   },
   {
     title: "Tools",
@@ -222,20 +304,10 @@ function TechnologyLogo({ type }) {
       <svg viewBox="0 0 100 100" role="img" aria-label="React logo">
         <g fill="none" stroke="currentColor" strokeWidth="4">
           <ellipse cx="50" cy="50" rx="43" ry="16" />
-          <ellipse
-            cx="50"
-            cy="50"
-            rx="43"
-            ry="16"
-            transform="rotate(60 50 50)"
-          />
-          <ellipse
-            cx="50"
-            cy="50"
-            rx="43"
-            ry="16"
-            transform="rotate(120 50 50)"
-          />
+          <ellipse cx="50" cy="50" rx="43" ry="16"
+            transform="rotate(60 50 50)" />
+          <ellipse cx="50" cy="50" rx="43" ry="16"
+            transform="rotate(120 50 50)" />
         </g>
         <circle cx="50" cy="50" r="7" fill="currentColor" />
       </svg>
@@ -318,6 +390,9 @@ function ProjectPreview({ project }) {
     resume: "Resume Builder",
     delivery: "FreshNest",
     scholar: "ScholarConnect",
+    auth: "AuthSpace",
+    car: "Velora",
+    grocery: "Grocify",
   };
 
   return (
@@ -328,6 +403,9 @@ function ProjectPreview({ project }) {
       </div>
 
       <div className="preview-window">
+
+        {/* DASHBOARD PROJECTS */}
+
         {["hospital", "employee", "scholar"].includes(project.style) && (
           <>
             <div className="preview-menu">
@@ -376,6 +454,8 @@ function ProjectPreview({ project }) {
           </>
         )}
 
+        {/* RESUME BUILDER */}
+
         {project.style === "resume" && (
           <div className="resume-mini">
             <b>PROFESSIONAL RESUME</b>
@@ -392,6 +472,8 @@ function ProjectPreview({ project }) {
           </div>
         )}
 
+        {/* FRESHNEST */}
+
         {project.style === "delivery" && (
           <div className="delivery-mini">
             <div>
@@ -407,6 +489,65 @@ function ProjectPreview({ project }) {
             <div className="food-icons">
               <b>🍗<small>Fresh Chicken</small></b>
               <b>🛒<small>Your Basket</small></b>
+            </div>
+          </div>
+        )}
+
+        {/* AUTHSPACE */}
+
+        {project.style === "auth" && (
+          <div className="auth-mini">
+            <div className="auth-icon">🔐</div>
+            <small>WELCOME TO AUTHSPACE</small>
+            <h3>Secure Login</h3>
+            <p>Email Address</p>
+            <div className="auth-input">user@example.com</div>
+            <p>Password</p>
+            <div className="auth-input">••••••••••</div>
+            <div className="auth-button">Sign In →</div>
+            <small className="auth-bottom">
+              Secure Authentication • Email OTP
+            </small>
+          </div>
+        )}
+
+        {/* VELORA */}
+
+        {project.style === "car" && (
+          <div className="car-mini">
+            <small>PREMIUM CAR RENTAL</small>
+            <h3>Drive Your Dreams.</h3>
+            <p>Find the perfect car for your next journey.</p>
+
+            <div className="car-preview-image">
+              <span>🚘</span>
+            </div>
+
+            <div className="car-preview-footer">
+              <b>Explore Vehicles</b>
+              <span>Book Now ↗</span>
+            </div>
+          </div>
+        )}
+
+        {/* GROCIFY */}
+
+        {project.style === "grocery" && (
+          <div className="grocery-mini">
+            <small>FRESH GROCERIES • EASY SHOPPING</small>
+            <h3>Freshness at your doorstep.</h3>
+            <p>Shop everyday essentials online.</p>
+
+            <div className="grocery-products">
+              <span>🥦<small>Vegetables</small></span>
+              <span>🍎<small>Fruits</small></span>
+              <span>🥛<small>Dairy</small></span>
+              <span>🍞<small>Bakery</small></span>
+            </div>
+
+            <div className="grocery-preview-footer">
+              <b>Explore Products</b>
+              <span>🛒 Shop Now</span>
             </div>
           </div>
         )}
@@ -472,7 +613,6 @@ function ProjectCard({ project }) {
 
 /* =========================================
    CERTIFICATION CARD
-   ONLY VIEW CERTIFICATE BUTTON
 ========================================= */
 
 function CertificationCard({ certificate }) {
@@ -607,10 +747,12 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const resumeUrl = `${process.env.PUBLIC_URL || ""}/Resume.pdf`;
+
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <div className="portfolio">
+
       {/* NAVBAR */}
 
       <header className="navbar">
@@ -650,6 +792,7 @@ function App() {
       </header>
 
       <main>
+
         {/* HERO */}
 
         <section className="hero section" id="home">
@@ -757,7 +900,7 @@ function App() {
         <section className="quick-stats">
           <div>
             <strong>{String(projects.length).padStart(2, "0")}</strong>
-            <span>LIVE PROJECTS</span>
+            <span>PROJECTS</span>
           </div>
 
           <div>
@@ -792,7 +935,7 @@ function App() {
               I am a Computer Application graduate aspiring to build a career
               as a Java Full Stack Developer. I enjoy developing complete web
               applications, from React interfaces to Spring Boot REST APIs
-              and MySQL database integration.
+              and database integration.
             </p>
 
             <p>
@@ -838,7 +981,7 @@ function App() {
           </div>
         </section>
 
-        {/* PROJECTS */}
+        {/* PROJECTS - 08 */}
 
         <section className="section content-section" id="projects">
           <div className="section-heading">
@@ -849,14 +992,17 @@ function App() {
             </h2>
 
             <p className="section-subtitle">
-              Explore my five deployed applications. Open a live demo to
+              Explore my eight deployed applications. Open a live demo to
               experience each project or view its source code on GitHub.
             </p>
           </div>
 
           <div className="projects-grid">
             {projects.map((project) => (
-              <ProjectCard key={project.number} project={project} />
+              <ProjectCard
+                key={project.number}
+                project={project}
+              />
             ))}
           </div>
         </section>
@@ -885,7 +1031,7 @@ function App() {
                 <p className="timeline-date">2025</p>
 
                 <h3>
-                  Bachelor of Business Administration (Computer Application)
+                  Bachelor of Computer Applications (BCA)
                 </h3>
 
                 <p>
