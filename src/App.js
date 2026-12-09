@@ -203,7 +203,7 @@ const projects = [
       "REST APIs",
     ],
     style: "grocery",
-    liveDemo: "https://mv-grocify.vercel.app/products",
+    liveDemo: "https://mv-grocify.vercel.app/",
     repository:
       "https://github.com/maneshvedpathak307-sys/Grocify",
   },
