@@ -1,8 +1,5 @@
 
-# Allow search engines to crawl the portfolio
-
 User-agent: *
 Allow: /
 
-# Portfolio sitemap
 Sitemap: https://maneshvedpathak307-sys.github.io/Portfolio/sitemap.xml
